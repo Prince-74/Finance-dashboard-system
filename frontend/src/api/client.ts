@@ -27,7 +27,7 @@ const axiosInstance: AxiosInstance = axios.create({
 
 // Request interceptor: add auth token
 axiosInstance.interceptors.request.use(
-  (config: InternalAxiosRequestConfig) => {
+  (config) => {
     const token = localStorage.getItem('token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
