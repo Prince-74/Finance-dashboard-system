@@ -3,6 +3,20 @@
 Finance Dashboard is a full-stack application for role-based financial record management and analytics.
 It is built as a monorepo with an Express + MongoDB backend and a React + TypeScript frontend.
 
+## Live Links
+
+- Frontend: https://finance-dashboard-system-cyan.vercel.app
+- Backend API: https://finance-dashboard-system-072q.onrender.com
+- Repository: https://github.com/Prince-74/Finance-dashboard-system
+
+## Highlights
+
+- JWT authentication with role-aware access control
+- Ownership-based data scoping for secure multi-user behavior
+- Aggregation-powered analytics for summary, category, trends, and recent activity
+- Soft-delete strategy for safer financial record lifecycle management
+- Integration tests with in-memory MongoDB for reliable core-flow verification
+
 ## Project Overview
 
 The backend focuses on correctness and separation of concerns:

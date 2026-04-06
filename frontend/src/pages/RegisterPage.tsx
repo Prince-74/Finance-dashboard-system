@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -11,15 +11,31 @@ export function RegisterPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [showSlowNotice, setShowSlowNotice] = useState(false);
+
+  useEffect(() => {
+    if (!busy) return;
+
+    const timer = window.setTimeout(() => {
+      setShowSlowNotice(true);
+    }, 7000);
+
+    return () => window.clearTimeout(timer);
+  }, [busy]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setShowSlowNotice(false);
     setBusy(true);
     try {
       await register(name, email, password);
       navigate('/records', { replace: true });
     } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Registration failed';
+      if (/network|failed to fetch|cors/i.test(msg)) {
+        setShowSlowNotice(true);
+      }
       setError(err instanceof Error ? err.message : 'Registration failed');
     } finally {
       setBusy(false);
@@ -37,6 +53,11 @@ export function RegisterPage() {
           Already have an account? <Link to="/login">Sign in</Link>
         </p>
         {error && <div className="error-banner">{error}</div>}
+        {showSlowNotice && (
+          <div className="info-banner">
+            Backend may be sleeping on Render free tier. Please wait 20-60 seconds and retry.
+          </div>
+        )}
         <form onSubmit={handleSubmit}>
           <div className="row">
             <label htmlFor="name">Name</label>
