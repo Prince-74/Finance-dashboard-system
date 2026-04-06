@@ -1,0 +1,14 @@
+node_modules/
+.env
+*.log
+.DS_Store
+
+# Test and build artifacts
+coverage/
+backend/coverage/
+dist/
+frontend/dist/
+
+# Env files anywhere in repo
+**/.env
+**/.env.*
