@@ -5,8 +5,7 @@ It is built as a monorepo with an Express + MongoDB backend and a React + TypeSc
 
 ## Live Links
 
-- Frontend: https://finance-dashboard-system-cyan.vercel.app
-- Backend API: https://finance-dashboard-system-072q.onrender.com
+- Live url: https://zorvyan-finance-dashboard-system.vercel.app
 - Repository: https://github.com/Prince-74/Finance-dashboard-system
 
 ## Highlights
