@@ -6,7 +6,15 @@ It is built as a monorepo with an Express + MongoDB backend and a React + TypeSc
 ## Live Links
 
 - Live url: https://zorvyan-finance-dashboard-system.vercel.app
+- Backend url: https://finance-dashboard-system-072q.onrender.com
 - Repository: https://github.com/Prince-74/Finance-dashboard-system
+
+## Demo Admin Credentials
+
+- Email: testAdmin@example.com
+- Password: password123
+
+Use these credentials to log in and verify admin-only features such as user management and full dashboard access.
 
 ## Highlights
 
@@ -90,8 +98,8 @@ Users (admin):
 
 Records:
 - `GET /records` (all roles, ownership-scoped)
-- `POST /records` (admin)
-- `PUT /records/:id` (admin)
+- `POST /records` (admin, analyst)
+- `PUT /records/:id` (owner or admin)
 - `DELETE /records/:id` (admin, soft delete)
 
 Dashboard (analyst, admin):
