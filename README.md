@@ -11,8 +11,8 @@ It is built as a monorepo with an Express + MongoDB backend and a React + TypeSc
 
 ## Demo Admin Credentials
 
-- Email: testAdmin@example.com
-- Password: password123
+- Email: Admin@gmail.com
+- Password: Admin123456
 
 Use these credentials to log in and verify admin-only features such as user management and full dashboard access.
 
