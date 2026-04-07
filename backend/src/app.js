@@ -8,6 +8,9 @@ import { generalLimiter, authLimiter } from './middleware/rateLimiter.js';
 
 const app = express();
 
+// Render sits behind a reverse proxy; trust first hop for correct client IP handling.
+app.set('trust proxy', 1);
+
 app.use(
   cors({
     origin: env.corsOrigin === false ? false : env.corsOrigin,
